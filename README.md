@@ -2,7 +2,7 @@
 
 Lasso, Ridge, and Elastic Net regularization implemented and compared in Python using scikit-learn, with cross-validated λ selection.
 
-**[View Notebook](Assignments/GLMnet.ipynb)** · Part of [Machine-Learning-in-Python](https://github.com/mohassan99/Machine-Learning-in-Python) · UIUC MCS-DS
+**[View Notebook](Assignments/GLMnet.ipynb)** · Part of [Machine-Learning-in-Python](https://github.com/mohassan99/Machine-Learning-in-Python)
 
 ---
 
@@ -20,7 +20,7 @@ Regularized regression is a foundational technique in healthcare ML — health p
 
 ### Cross-validation for λ selection
 
-For each regularization method, the regularization strength λ is selected via k-fold cross-validation: fit the model across a grid of λ values, evaluate held-out prediction error for each, select the λ that minimizes CV error. This is the standard model selection pipeline — equivalent to the champion/challenger evaluation in the [AutoML-Pipeline-CloudMP12](https://github.com/mohassan99/AutoML-Pipeline-CloudMP12) project, applied here at the hyperparameter level.
+For each regularization method, the regularization strength λ is selected via k-fold cross-validation: fit the model across a grid of λ values, evaluate held-out prediction error for each, select the λ that minimizes CV error. This is the standard model selection pipeline — equivalent to the champion/challenger evaluation in the [AutoML-Pipeline](https://github.com/mohassan99/AutoML-Pipeline) project, applied here at the hyperparameter level.
 
 ---
 
@@ -40,6 +40,3 @@ Regularized regression is also the interpretability baseline: for any health pla
 
 ## Skills demonstrated
 `Python` · `scikit-learn` · `Lasso` · `Ridge` · `Elastic Net` · `Cross-Validation` · `Hyperparameter Tuning` · `Feature Selection` · `Regularization` · `Model Validation` · `GLM`
-
-## Course
-Applied Machine Learning · University of Illinois Urbana-Champaign · MCS-DS (School of Engineering)
