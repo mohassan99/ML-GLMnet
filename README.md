@@ -1,42 +1,27 @@
-# GLMnet: Regularized Regression with Cross-Validated Hyperparameter Selection
+# GLMnet: Regularized Regression with Cross-Validated Penalty Selection
 
-Lasso, Ridge, and Elastic Net regularization implemented and compared in Python using scikit-learn, with cross-validated λ selection.
+Ridge, Lasso and Elastic Net regression fit with the `glmnet` library in Python, with the penalty strength (λ) chosen by 10-fold cross-validation.
 
-**[View Notebook](Assignments/GLMnet.ipynb)** · Part of [Machine-Learning-in-Python](https://github.com/mohassan99/Machine-Learning-in-Python)
+**[View Notebook](GLMnet.ipynb)** · Part of [Machine-Learning-in-Python](https://github.com/mohassan99/Machine-Learning-in-Python)
 
----
-
-## What this demonstrates
-
-Regularized regression is a foundational technique in healthcare ML — health plan risk models are frequently linear or generalized linear models with regularization, both for interpretability (required for regulatory review) and because high-dimensional claims feature spaces benefit heavily from shrinkage.
-
-### Three regularization methods
-
-**Ridge (L2)** — penalizes sum of squared coefficients. Shrinks all coefficients toward zero but never to exactly zero. Handles multicollinearity well — useful when correlated ICD code groups are all informative.
-
-**Lasso (L1)** — penalizes sum of absolute values of coefficients. Produces sparse solutions: many coefficients shrink to exactly zero. Performs automatic feature selection — useful when most of thousands of ICD/CPT features are irrelevant.
-
-**Elastic Net (L1 + L2)** — combines both penalties, controlled by α (mixing parameter). Handles the Lasso limitation of selecting only one variable from a correlated group — selects the group together (like Ridge) but still produces sparsity (like Lasso). The most practical choice for claims data where ICD codes in the same category are correlated.
-
-### Cross-validation for λ selection
-
-For each regularization method, the regularization strength λ is selected via k-fold cross-validation: fit the model across a grid of λ values, evaluate held-out prediction error for each, select the λ that minimizes CV error. This is the standard model selection pipeline — equivalent to the champion/challenger evaluation in the [AutoML-Pipeline](https://github.com/mohassan99/AutoML-Pipeline) project, applied here at the hyperparameter level.
+Notebook outputs are cleared and the datasets are not included.
 
 ---
 
-## Relevance to healthcare payer ML
+## Problem 1: predicting where music comes from
 
-| Use case | How regularized regression applies |
-|---|---|
-| **Risk adjustment / risk scoring** | Lasso on ICD codes for member cost prediction — sparse, interpretable, regulatory-friendly |
-| **HEDIS/STARS measure prediction** | Logistic regression with Elastic Net on claims features predicts which members will miss quality measures |
-| **Claims-based feature selection** | Lasso identifies the small subset of ICD/CPT codes that actually predict the outcome of interest |
-| **Prior auth triage** | Regularized logistic regression on diagnosis history predicts high-cost procedure likelihood |
-| **A/B testing / model comparison** | CV-based λ selection is the same cross-validation framework used to compare model variants |
+Predicts latitude and longitude of a track's origin from 116 audio features (UCI Geographical Original of Music data), treating the two targets separately.
 
-Regularized regression is also the interpretability baseline: for any health plan ML use case, a well-tuned Elastic Net model provides a defensible, auditable alternative to tree-based or neural methods.
+- **Outlier removal** with Local Outlier Factor before an 80/20 train/test split.
+- **Baseline:** unregularized linear regression (glmnet at λ = 0), with residual plots and train/test R² and MSE.
+- **Box-Cox transform** of the targets: λ estimated on training labels, model fit in the transformed space, predictions inverse-transformed. The inverse transform is written by hand.
+- **Ridge (α = 0), Lasso (α = 1) and Elastic Net (α = 0.25, 0.5, 0.75):** 10-fold cross-validation over 100 λ values, predicting at the λ with minimum CV mean squared error. The notebook compares how many coefficients each model keeps as α moves from ridge to lasso.
+
+## Problem 2: credit card default
+
+Elastic Net logistic regression on the UCI Taiwan credit card default data (23 features), with α from 0 to 1, 10-fold cross-validation on misclassification error, and class predictions at the λ with minimum CV error.
 
 ---
 
 ## Skills demonstrated
-`Python` · `scikit-learn` · `Lasso` · `Ridge` · `Elastic Net` · `Cross-Validation` · `Hyperparameter Tuning` · `Feature Selection` · `Regularization` · `Model Validation` · `GLM`
+`Python` · `glmnet` · `Ridge` · `Lasso` · `Elastic Net` · `Logistic Regression` · `Cross-Validation` · `Box-Cox` · `Outlier Detection`
